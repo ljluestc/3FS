@@ -1,0 +1,35 @@
+repos:
+  - repo: https://github.com/pre-commit/pre-commit-hooks
+    rev: v4.6.0
+    hooks:
+      - id: trailing-whitespace
+      - id: end-of-file-fixer
+      - id: check-yaml
+      - id: check-toml
+
+  - repo: https://github.com/psf/black
+    rev: 24.8.0
+    hooks:
+      - id: black
+        language_version: python3
+
+  - repo: https://github.com/PyCQA/isort
+    rev: 5.13.2
+    hooks:
+      - id: isort
+
+  - repo: local
+    hooks:
+      - id: clang-format
+        name: clang-format
+        entry: bash -lc 'clang-format -i "$@"'
+        language: system
+        types: [c++, c, cuda]
+        files: \.(h|hh|hpp|hxx|c|cc|cpp|cxx)$
+
+      - id: cargo-fmt
+        name: cargo fmt
+        entry: bash -lc 'cargo fmt --all'
+        language: system
+        files: \.(rs)$
+

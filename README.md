@@ -20,6 +20,9 @@ The Fire-Flyer File System (3FS) is a high-performance distributed file system d
 
 * [Design Notes](docs/design_notes.md)
 * [Setup Guide](deploy/README.md)
+* [Architecture](ARCHITECTURE.md)
+* [Testing Guide](TESTING.md)
+* [Testing & CI PRD](PRD.md)
 * [USRBIO API Reference](src/lib/api/UsrbIo.md)
 * [P Specifications](./specs/README.md)
 
@@ -113,6 +116,17 @@ Install other build prerequisites:
 ## Run a test cluster
 
 Follow instructions in [setup guide](deploy/README.md) to run a test cluster.
+
+### Ansible (experimental)
+
+We provide an initial Ansible toolkit to help install parts of a 3FS cluster:
+
+```
+cd ansible
+ansible-playbook -i inventory/hosts.ini site.yml
+```
+
+See `ansible/README.md` for details.
 
 ## Report Issues
 

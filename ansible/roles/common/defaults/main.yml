@@ -1,0 +1,7 @@
+---
+# Common defaults
+threefs_prefix: /opt/3fs
+threefs_bin_dir: "{{ threefs_prefix }}/bin"
+threefs_etc_dir: "{{ threefs_prefix }}/etc"
+threefs_log_dir: /var/log/3fs
+

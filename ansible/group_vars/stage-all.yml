@@ -1,0 +1,4 @@
+---
+# Global vars for stage inventory
+admin_cli_cluster_id: stage
+

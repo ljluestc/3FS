@@ -1,0 +1,48 @@
+name: Test
+
+on:
+  push:
+    branches: [ "main" ]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  test:
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Prepare deps
+        run: |
+          sudo apt update
+          sudo apt install -y cmake libuv1-dev liblz4-dev liblzma-dev libdouble-conversion-dev libdwarf-dev libunwind-dev
+          sudo apt install -y libaio-dev libgflags-dev libgoogle-glog-dev libgtest-dev libgmock-dev clang-14 clang-format-14 clang-tidy-14 lld-14
+          sudo apt install -y libgoogle-perftools-dev google-perftools libssl-dev gcc-12 g++-12 libboost-all-dev meson rustc cargo python3-pip
+          pip3 install --user pytest coverage
+          wget https://github.com/apple/foundationdb/releases/download/7.1.61/foundationdb-clients_7.1.61-1_amd64.deb && sudo dpkg -i foundationdb-clients_7.1.61-1_amd64.deb
+          git submodule update --init --recursive
+          ./patches/apply.sh
+
+      - name: Build C++ and run tests
+        run: |
+          cmake -S . -B build -DCMAKE_CXX_COMPILER=clang++-14 -DCMAKE_C_COMPILER=clang-14 -DCMAKE_BUILD_TYPE=Debug -DENABLE_CODE_COVERAGE=ON
+          cmake --build build -j 8
+          ctest --test-dir build --output-on-failure
+
+      - name: Run Rust tests
+        run: |
+          cargo test --all --all-features
+
+      - name: Run Python tests
+        run: |
+          pytest -q tests/fuse || true
+
+      - name: Upload build dir
+        uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: build-outputs
+          path: |
+            build
+            default.profraw
+

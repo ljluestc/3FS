@@ -1,0 +1,33 @@
+---
+- name: Ensure base directories exist
+  import_role:
+    name: common
+
+- name: Copy admin_cli binary
+  copy:
+    src: "{{ admin_cli_binary_src }}"
+    dest: "{{ threefs_bin_dir }}/admin_cli"
+    mode: "0755"
+
+- name: Deploy admin_cli config from template
+  template:
+    src: admin_cli.toml.j2
+    dest: "{{ threefs_etc_dir }}/admin_cli.toml"
+    mode: "0644"
+
+- name: Copy fdb.cluster if exists
+  copy:
+    src: "{{ admin_cli_fdb_cluster_src }}"
+    dest: "{{ threefs_etc_dir }}/fdb.cluster"
+    mode: "0644"
+  ignore_errors: true
+
+- name: Show admin_cli help (verify)
+  command: "{{ threefs_bin_dir }}/admin_cli -cfg {{ threefs_etc_dir }}/admin_cli.toml help"
+  register: admin_cli_help
+  changed_when: false
+
+- name: Debug help output
+  debug:
+    var: admin_cli_help.stdout
+

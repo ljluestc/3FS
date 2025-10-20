@@ -1,0 +1,7 @@
+---
+# admin_cli defaults
+admin_cli_binary_src: "~/3fs/build/bin/admin_cli"
+admin_cli_conf_src: "~/3fs/configs/admin_cli.toml"
+admin_cli_fdb_cluster_src: "/etc/foundationdb/fdb.cluster"
+admin_cli_cluster_id: stage
+
